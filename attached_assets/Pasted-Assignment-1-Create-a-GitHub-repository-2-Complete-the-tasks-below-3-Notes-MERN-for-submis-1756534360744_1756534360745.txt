@@ -1,0 +1,105 @@
+Assignment:
+1. Create a GitHub repository.
+2. Complete the tasks below.
+3. Notes: MERN for submissions is acceptable.
+Tasks
+Frontend Tasks
+1. Product Search & Filtering
+● Implement search bar component to query /api/products/search?name=
+● Add category filter dropdown that updates product list based on category
+● Add “Add New Product” button on the page
+● Position Import and Export buttons on the right side of the header
+2. Products Table
+● Create products table with columns: Image, Name, Unit, Category, Brand, Stock, Status,
+Actions
+● Display stock status with color-coded labels (“Out of Stock” in red, “In Stock” in green)
+● Add Edit and Delete buttons in Actions column
+3. Import/Export Buttons
+● Implement Import button to open file picker, upload CSV to /api/products/import, and
+refresh the table after success
+● Implement Export button to download CSV from /api/products/export
+4. Inline Editing
+● Enable editing of product fields directly in the table row on clicking Edit
+● Implement Save button to send updated data to /api/products/:id (PUT request)
+● Ensure table updates immediately without full page refresh
+5. Inventory History Sidebar (Frontend)
+● Add sidebar or panel to display inventory update history for selected product
+● Fetch and show logs from backend API for inventory changes
+Backend Tasks
+1. Import Products API
+● Create POST /api/products/import to accept CSV file upload
+● Parse CSV with columns: name, unit, category, brand, stock, status, image
+● Insert only new products (check duplicates by name)
+● Return count of successfully added and skipped products
+● Provide data so frontend can offer edit option on duplicates
+2. Export Products API
+● Create GET /api/products/export to return CSV of all products
+3. Get Products List API
+● Create GET /api/products returning JSON list of products with all necessary fields
+4. Update Product API
+● Create PUT /api/products/:id to update editable fields with validation (name unique,
+stock numeric, etc.)
+5. Inventory History Tracking
+● On inventory update, save a log entry with product ID, old quantity, new quantity, date, and
+user info
+● Create API to fetch inventory history logs by product ID, sorted descending by date
+Bonus Tasks (Optional)
+● Pagination & sorting for product list API and frontend
+● Authentication for protected routes
+● Responsive/mobile friendly UI design
+● Unit & integration tests for APIs and components
+3. Readme
+● It should describe steps required for building and running locally
+● It should describe how to run tests locally
+4. Deployment
+● Deploy to a service like Render backend and Frontend Netlify of your choice : testing link will
+be must
+● Github repo be must to shared for code review
+● It's to test your skills not burden your time
+● Send the test link by replying in the same email and after review will get back to you
+● Task completion duration : (2 days)
+Frontend (Total: 50 points)
+1. Product Search & Filtering (10 pts)
+● (4 pts) Implement search bar that calls /api/products/search?name= with partial match
+(case-insensitive).
+● (3 pts) Category filter dropdown integrated with search results.
+● (3 pts) “Add New Product” button in UI, placed per requirement.
+2. Products Table Display (10 pts)
+● (3 pts) Table shows all required columns (Image, Name, Unit, Category, Brand, Stock,
+Status, Actions).
+● (3 pts) Stock status: “Out of Stock” (red) if 0, “In Stock” (green) if >0.
+● (4 pts) Actions column with Edit/Delete working buttons.
+3. Import/Export Buttons (8 pts)
+● (4 pts) Import button opens file picker, sends CSV to /api/products/import, refreshes
+table.
+● (4 pts) Export button downloads CSV from /api/products/export.
+4. Inline Editing (12 pts)
+● (4 pts) Edit mode turns table cells into editable fields.
+● (4 pts) Save button updates product via PUT /api/products/:id.
+● (4 pts) Updates table without full page refresh.
+5. UX/UI Polish (10 pts)
+● (5 pts) Consistent UI placement (import/export buttons aligned right).
+● (5 pts) Responsive and mobile-friendly layout.
+Backend (Total: 50 points)
+6. Import Products API (10 pts)
+● (3 pts) Accept CSV with required columns.
+● (3 pts) Parse and insert only new products (check by name).
+● (2 pts) Return skipped items if duplicates found.
+● (2 pts) Support edit option for duplicates (UI prompt).
+7. Export Products API (8 pts)
+● (4 pts) Return CSV of all products in system.
+● (4 pts) Correct CSV headers and encoding.
+8. Get Products List API (8 pts)
+● (4 pts) Returns JSON in specified format.
+● (4 pts) Supports pagination & sorting.
+9. Update Product API (8 pts)
+● (4 pts) Updates only editable fields.
+● (4 pts) Validates data (e.g., stock must be number, status is valid enum).
+10. Inventory History Tracking (16 pts)
+● (4 pts) History entry created when stock changes (product ID, old qty, new qty, date, user).
+● (4 pts) Separate history collection or embedded subdocument.
+● (4 pts) API to fetch product history.
+● (4 pts) Sorted descending by date.
+✅ Scoring Approach
+● Frontend = 50 pts
+● Backend = 50 pts
